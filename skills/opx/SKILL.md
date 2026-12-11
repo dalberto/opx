@@ -36,7 +36,8 @@ opx set <vault>-<service> -v <vault> -f <field> -f <field> -f <non-secret>=<valu
 ```
 
 - Name items `<vault>-<service>`. Env vars then come out as `SERVICE_FIELD` (see `opx help snippet`).
-- `-f name=value` is plain text and lands in shell history, so use it only for non-secrets (region, endpoint). Mention `-P` (paste from clipboard) when the user is copying the value from a web page.
+- `-f name=value` is plain text and lands in shell history, so use it only for non-secrets (region, endpoint).
+- Default to the masked prompt (no `-P`): the user copies your `opx set` command and runs it, so the clipboard holds the command, not the secret. Mention `-P` only as an alternative for a value they've already copied.
 - Say what each field is and where to find it. Ask the user to reply "done", then re-run `opx snippet <vault> --env` to pick it up.
 
 ## When things fail
